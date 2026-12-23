@@ -7,3 +7,126 @@
   .project-feature{ flex-direction:column; text-align:center; padding: 32px 24px; }
   .contact-box{ padding: 40px 26px; }
 }
+
+/* ========================================
+   MOBILE FIX: cegah halaman melebar ke samping
+======================================== */
+html,
+body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+img,
+svg,
+video,
+canvas {
+  max-width: 100%;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 1080px;
+  min-width: 0;
+}
+
+section,
+header,
+main,
+footer {
+  max-width: 100%;
+}
+
+@media (max-width: 760px) {
+  .wrap {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+  .hero {
+    width: 100%;
+    padding: 54px 0 48px;
+  }
+
+  .hero > .wrap {
+    width: calc(100% - 28px);
+    max-width: 100%;
+    min-width: 0;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 26px 20px 30px;
+    border-radius: 24px;
+  }
+
+  .hero h1 {
+    max-width: 100%;
+    font-size: clamp(2rem, 8vw, 2.8rem);
+    overflow-wrap: anywhere;
+  }
+
+  .hero p.desc {
+    max-width: 100%;
+    overflow-wrap: break-word;
+  }
+
+  .role-line {
+    flex-wrap: wrap;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  .about-grid,
+  .skill-groups {
+    width: 100%;
+    min-width: 0;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .about-text,
+  .skill-card,
+  .contact-box {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .project-feature {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    padding: 28px 20px;
+    gap: 20px;
+  }
+
+  .project-info,
+  .project-info p {
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  nav.wrap {
+    gap: 10px;
+  }
+
+  .nav-right {
+    gap: 10px;
+  }
+}
+
+@media (max-width: 380px) {
+  .wrap {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  .hero > .wrap {
+    width: calc(100% - 20px);
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .lang-current {
+    padding: 7px 10px;
+  }
+}
