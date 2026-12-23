@@ -1,0 +1,23 @@
+/* Bagian Tentang Saya */
+.about-grid{
+  display:grid;
+  grid-template-columns:minmax(0, 1fr);
+  gap:24px;
+  max-width:850px;
+  align-items:start;
+}
+.about-text p{ color:var(--ink-soft); margin:0 0 14px; line-height:1.8; }
+.about-text p:last-child{ margin-bottom:0; }
+.facts{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(110px,1fr));
+  gap:20px 24px;
+  margin-top:26px;
+}
+.fact b{
+  display:block;
+  font-family:var(--font-display);
+  font-size:1.6rem;
+  color:#b99a61;
+}
+.fact span{ font-size:.85rem; color:var(--ink-soft); }

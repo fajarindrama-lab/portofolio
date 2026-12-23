@@ -1,0 +1,9 @@
+/* Aturan tampilan untuk layar kecil (mobile) */
+@media (max-width: 760px){
+  .nav-links{ display:none; }
+  .menu-btn{ display:flex; }
+  .about-grid{ grid-template-columns: 1fr; }
+  .avatar{ width: 140px; height:140px; font-size: 2.2rem; }
+  .project-feature{ flex-direction:column; text-align:center; padding: 32px 24px; }
+  .contact-box{ padding: 40px 26px; }
+}

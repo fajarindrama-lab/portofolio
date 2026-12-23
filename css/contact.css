@@ -1,0 +1,29 @@
+/* Bagian Kontak dan footer */
+.contact-box{
+  background:
+    radial-gradient(ellipse at 100% 0%,rgba(185,154,97,.09),transparent 48%),
+    #1a1a1e;
+  color:#f1f0ed;
+  border:1px solid rgba(185,154,97,.20);
+  border-radius:var(--radius-lg);
+  padding:56px 44px;
+  text-align:left;
+  position:relative;
+  overflow:hidden;
+  box-shadow:0 16px 38px rgba(0,0,0,.18);
+}
+.contact-box h2{ font-size:clamp(1.8rem,4vw,2.6rem); max-width:520px; color:#f1f0ed; }
+.contact-box p{ color:#aaa8a2; margin-top:14px; max-width:460px; }
+.contact-links{ display:flex; gap:14px; margin-top:30px; flex-wrap:wrap; }
+.contact-links a{
+  background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.08);
+  padding:12px 22px;
+  border-radius:999px;
+  font-weight:600;
+  font-size:.9rem;
+  transition:background .2s ease,border-color .2s ease;
+}
+.contact-links a:hover{ background:rgba(185,154,97,.12); border-color:rgba(185,154,97,.3); }
+.contact-links span{ color:#aaa8a2; }
+footer{ text-align:center; padding:26px 0 40px; color:var(--ink-soft); font-size:.85rem; }

@@ -1,0 +1,47 @@
+/* Design tokens - Elegant Dark / Neutral */
+:root{
+  --bg: #f3f2ef;
+  --bg-soft: #e9e7e2;
+  --ink: #242321;
+  --ink-soft: #77736d;
+  --card-border: #d9d6cf;
+  --surface: #ffffff;
+  --shadow-color: rgba(25,23,20,0.08);
+  --header-bg: rgba(243,242,239,0.92);
+  --contrast-dark: #242321;
+
+  /* Aksen netral; proyek memiliki warna masing-masing di projects.css */
+  --pink: #a88b59;
+  --teal: #6d8d84;
+  --mustard: #b99a61;
+  --indigo: #a88b59;
+
+  --radius-lg: 28px;
+  --radius-md: 18px;
+
+  --font-display: 'Baloo 2', sans-serif;
+  --font-body: 'Plus Jakarta Sans', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  color-scheme: light;
+}
+
+/* Tema gelap elegan */
+[data-theme="dark"]{
+  --bg: #111114;
+  --bg-soft: #1a1a1e;
+  --ink: #f1f0ed;
+  --ink-soft: #aaa8a2;
+  --card-border: #303034;
+  --surface: #1a1a1e;
+  --shadow-color: rgba(0,0,0,0.38);
+  --header-bg: rgba(17,17,20,0.90);
+  --contrast-dark: #1a1a1e;
+
+  --pink: #c2a36b;
+  --teal: #8b9d95;
+  --mustard: #c2a36b;
+  --indigo: #c2a36b;
+
+  color-scheme: dark;
+}

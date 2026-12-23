@@ -1,0 +1,30 @@
+/* Bagian Keahlian */
+.skill-groups{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:22px;
+}
+.skill-card{
+  background:var(--surface);
+  border:1px solid var(--card-border);
+  border-radius:var(--radius-md);
+  padding:22px;
+  box-shadow:0 8px 24px var(--shadow-color);
+}
+.skill-card h3{ font-size:1.05rem; margin-bottom:14px; color:var(--ink); }
+.pill-row{ display:flex; flex-wrap:wrap; gap:8px; }
+.pill{
+  font-family:var(--font-mono);
+  font-size:.78rem;
+  padding:6px 12px;
+  border-radius:999px;
+  color:var(--ink) !important;
+  background:#dedbd3 !important;
+  border:1px solid #c9c4b9;
+  font-weight:600;
+}
+[data-theme="dark"] .pill{
+  color:#e7e4de !important;
+  background:#29292d !important;
+  border-color:#3b3a3d;
+}

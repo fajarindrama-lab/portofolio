@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portofolio</title>
+
+<!-- Terapkan tema gelap/terang sebelum halaman dirender, biar nggak ada "kedipan" warna salah -->
+<script>
+  (function(){
+    var saved = localStorage.getItem("theme");
+    var prefersDark = false;
+    try{
+      prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    }catch(e){}
+    var theme = saved || (prefersDark ? "dark" : "light");
+    if(theme === "dark"){
+      document.documentElement.setAttribute("data-theme", "dark");
+    }
+  })();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/variables.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/navbar.css">
+<link rel="stylesheet" href="css/hero.css">
+<link rel="stylesheet" href="css/about.css">
+<link rel="stylesheet" href="css/skills.css">
+<link rel="stylesheet" href="css/projects.css">
+<link rel="stylesheet" href="css/contact.css">
+<link rel="stylesheet" href="css/glassmorphism.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <div class="logo"><span id="logo-name">Rafael</span><span>.dev</span></div>
+    <div class="nav-links">
+      <a href="#about" data-i18n="nav_about">Tentang</a>
+      <a href="#skills" data-i18n="nav_skills">Keahlian</a>
+      <a href="#projects" data-i18n="nav_projects">Proyek</a>
+      <a href="#contact" data-i18n="nav_contact">Kontak</a>
+    </div>
+
+    <div class="nav-right">
+      <div class="lang-dropdown" id="lang-dropdown">
+        <button class="lang-current" id="lang-current" aria-haspopup="true" aria-expanded="false">
+          <img class="flag" id="lang-current-flag" src="https://flagcdn.com/24x18/id.png" srcset="https://flagcdn.com/48x36/id.png 2x" alt="ID" width="24" height="18">
+          <span id="lang-current-label">ID</span>
+          <svg viewBox="0 0 12 8" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M1 1.5L6 6.5L11 1.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <div class="lang-menu" id="lang-menu">
+          <div class="lang-list" id="lang-list">
+          <button class="lang-item" data-lang="id" data-name="indonesia"><img class="flag" src="https://flagcdn.com/24x18/id.png" srcset="https://flagcdn.com/48x36/id.png 2x" alt="Indonesia" width="24" height="18"><span class="lang-name">Indonesia</span><svg class="check" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 8.5L6.2 11.5L13 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button class="lang-item" data-lang="en" data-name="english"><img class="flag" src="https://flagcdn.com/24x18/gb.png" srcset="https://flagcdn.com/48x36/gb.png 2x" alt="English" width="24" height="18"><span class="lang-name">English</span><svg class="check" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 8.5L6.2 11.5L13 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button class="lang-item" data-lang="ja" data-name="日本語"><img class="flag" src="https://flagcdn.com/24x18/jp.png" srcset="https://flagcdn.com/48x36/jp.png 2x" alt="日本語" width="24" height="18"><span class="lang-name">日本語</span><svg class="check" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 8.5L6.2 11.5L13 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button class="lang-item" data-lang="zh" data-name="中文"><img class="flag" src="https://flagcdn.com/24x18/cn.png" srcset="https://flagcdn.com/48x36/cn.png 2x" alt="中文" width="24" height="18"><span class="lang-name">中文</span><svg class="check" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 8.5L6.2 11.5L13 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button class="lang-item" data-lang="ko" data-name="한국어"><img class="flag" src="https://flagcdn.com/24x18/kr.png" srcset="https://flagcdn.com/48x36/kr.png 2x" alt="한국어" width="24" height="18"><span class="lang-name">한국어</span><svg class="check" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 8.5L6.2 11.5L13 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button class="lang-item" data-lang="es" data-name="español"><img class="flag" src="https://flagcdn.com/24x18/es.png" srcset="https://flagcdn.com/48x36/es.png 2x" alt="Español" width="24" height="18"><span class="lang-name">Español</span><svg class="check" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 8.5L6.2 11.5L13 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button class="lang-item" data-lang="fr" data-name="français"><img class="flag" src="https://flagcdn.com/24x18/fr.png" srcset="https://flagcdn.com/48x36/fr.png 2x" alt="Français" width="24" height="18"><span class="lang-name">Français</span><svg class="check" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 8.5L6.2 11.5L13 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button class="lang-item" data-lang="de" data-name="deutsch"><img class="flag" src="https://flagcdn.com/24x18/de.png" srcset="https://flagcdn.com/48x36/de.png 2x" alt="Deutsch" width="24" height="18"><span class="lang-name">Deutsch</span><svg class="check" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 8.5L6.2 11.5L13 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button class="lang-item" data-lang="ar" data-name="العربية"><img class="flag" src="https://flagcdn.com/24x18/sa.png" srcset="https://flagcdn.com/48x36/sa.png 2x" alt="العربية" width="24" height="18"><span class="lang-name">العربية</span><svg class="check" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 8.5L6.2 11.5L13 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button class="lang-item" data-lang="pt" data-name="português"><img class="flag" src="https://flagcdn.com/24x18/pt.png" srcset="https://flagcdn.com/48x36/pt.png 2x" alt="Português" width="24" height="18"><span class="lang-name">Português</span><svg class="check" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 8.5L6.2 11.5L13 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button class="lang-item" data-lang="ru" data-name="русский"><img class="flag" src="https://flagcdn.com/24x18/ru.png" srcset="https://flagcdn.com/48x36/ru.png 2x" alt="Русский" width="24" height="18"><span class="lang-name">Русский</span><svg class="check" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 8.5L6.2 11.5L13 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button class="lang-item" data-lang="hi" data-name="हिन्दी"><img class="flag" src="https://flagcdn.com/24x18/in.png" srcset="https://flagcdn.com/48x36/in.png 2x" alt="हिन्दी" width="24" height="18"><span class="lang-name">हिन्दी</span><svg class="check" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 8.5L6.2 11.5L13 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button class="lang-item" data-lang="it" data-name="italiano"><img class="flag" src="https://flagcdn.com/24x18/it.png" srcset="https://flagcdn.com/48x36/it.png 2x" alt="Italiano" width="24" height="18"><span class="lang-name">Italiano</span><svg class="check" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 8.5L6.2 11.5L13 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button class="lang-item" data-lang="nl" data-name="nederlands"><img class="flag" src="https://flagcdn.com/24x18/nl.png" srcset="https://flagcdn.com/48x36/nl.png 2x" alt="Nederlands" width="24" height="18"><span class="lang-name">Nederlands</span><svg class="check" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 8.5L6.2 11.5L13 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button class="lang-item" data-lang="tr" data-name="türkçe"><img class="flag" src="https://flagcdn.com/24x18/tr.png" srcset="https://flagcdn.com/48x36/tr.png 2x" alt="Türkçe" width="24" height="18"><span class="lang-name">Türkçe</span><svg class="check" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 8.5L6.2 11.5L13 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button class="lang-item" data-lang="th" data-name="ไทย"><img class="flag" src="https://flagcdn.com/24x18/th.png" srcset="https://flagcdn.com/48x36/th.png 2x" alt="ไทย" width="24" height="18"><span class="lang-name">ไทย</span><svg class="check" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 8.5L6.2 11.5L13 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button class="lang-item" data-lang="vi" data-name="tiếng việt"><img class="flag" src="https://flagcdn.com/24x18/vn.png" srcset="https://flagcdn.com/48x36/vn.png 2x" alt="Tiếng Việt" width="24" height="18"><span class="lang-name">Tiếng Việt</span><svg class="check" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 8.5L6.2 11.5L13 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button class="lang-item" data-lang="pl" data-name="polski"><img class="flag" src="https://flagcdn.com/24x18/pl.png" srcset="https://flagcdn.com/48x36/pl.png 2x" alt="Polski" width="24" height="18"><span class="lang-name">Polski</span><svg class="check" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 8.5L6.2 11.5L13 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button class="lang-item" data-lang="sv" data-name="svenska"><img class="flag" src="https://flagcdn.com/24x18/se.png" srcset="https://flagcdn.com/48x36/se.png 2x" alt="Svenska" width="24" height="18"><span class="lang-name">Svenska</span><svg class="check" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 8.5L6.2 11.5L13 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button class="lang-item" data-lang="ms" data-name="bahasa malaysia"><img class="flag" src="https://flagcdn.com/24x18/my.png" srcset="https://flagcdn.com/48x36/my.png 2x" alt="Bahasa Malaysia" width="24" height="18"><span class="lang-name">Bahasa Malaysia</span><svg class="check" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 8.5L6.2 11.5L13 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          </div>
+        </div>
+      </div>
+
+      <button class="theme-toggle" id="theme-toggle" aria-label="Ganti tema gelap/terang">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="1.8"/>
+          <path d="M12 2.5V5M12 19V21.5M4.2 4.2L6 6M18 18L19.8 19.8M2.5 12H5M19 12H21.5M4.2 19.8L6 18M18 6L19.8 4.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M20 14.5C18.7 15.2 17.2 15.6 15.6 15.6C10.5 15.6 6.4 11.5 6.4 6.4C6.4 4.8 6.8 3.3 7.5 2C4.2 3.4 2 6.7 2 10.5C2 15.7 6.3 20 11.5 20C15.3 20 18.6 17.8 20 14.5Z" fill="currentColor"/>
+        </svg>
+      </button>
+
+      <button class="menu-btn" id="menu-btn" aria-label="Buka menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="mobile-panel" id="mobile-panel">
+    <a href="#about" data-i18n="nav_about">Tentang</a>
+    <a href="#skills" data-i18n="nav_skills">Keahlian</a>
+    <a href="#projects" data-i18n="nav_projects">Proyek</a>
+    <a href="#contact" data-i18n="nav_contact">Kontak</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="blob"></div>
+  <div class="wrap">
+    <div class="eyebrow-row">
+      <span class="status-dot"></span>
+      <span class="status-text" data-i18n="status">Terbuka untuk proyek baru</span>
+    </div>
+    <h1 data-i18n="hero_title">Halo, saya <span class="highlight">Rafael Onil Mulya Putra</span></h1>
+    <div class="role-line">
+      <span data-i18n="hero_role_prefix">Saya seorang</span>
+      <span class="role-text" id="typed-role"></span><span class="cursor">&nbsp;</span>
+    </div>
+    <p class="desc" data-i18n="hero_desc">Membangun antarmuka web yang cepat, ramah pengguna, dan menyenangkan untuk dipakai. Suka mengubah ide sederhana menjadi produk yang terasa hidup.</p>
+    <div class="cta-row">
+      <a href="#projects" class="btn btn-primary" data-i18n="btn_projects">Lihat Proyek</a>
+      <a href="#contact" class="btn btn-ghost" data-i18n="btn_contact">Hubungi Saya</a>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 data-i18n="about_title">Tentang Saya</h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-text">
+        <p data-i18n="about_p1">Perkenalkan, nama saya Rafael Onil Mulya Putra. Saya merupakan siswa jurusan Rekayasa Perangkat Lunak (RPL) di SMKN Tempeh.</p>
+        <p data-i18n="about_p2">Saya memiliki ketertarikan pada teknologi, khususnya pembuatan aplikasi dan website. Saat ini saya masih terus belajar, mencoba hal baru, dan menambah pengalaman melalui kegiatan sekolah maupun proyek yang saya kerjakan.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 data-i18n="skills_title">Keahlian</h2>
+      <p data-i18n="skills_desc">Kumpulan tools dan bahasa yang biasa saya pakai sehari-hari.</p>
+    </div>
+    <div class="skill-groups">
+      <div class="skill-card">
+        <h3 data-i18n="skill_frontend">Frontend</h3>
+        <div class="pill-row">
+          <span class="pill" style="background:var(--pink)">HTML/CSS</span>
+          <span class="pill" style="background:var(--indigo)">Flutter</span>
+          <span class="pill" style="background:var(--teal)">WordPress</span>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <h3 data-i18n="skill_tools">Tools</h3>
+        <div class="pill-row">
+          <span class="pill" style="background:var(--teal)">VS Code</span>
+          <span class="pill" style="background:var(--pink)">Belajar Mandiri</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section id="projects">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 data-i18n="projects_title">Proyek Pilihan</h2>
+      <p data-i18n="projects_desc">Beberapa hal yang pernah saya bangun dan kerjakan.</p>
+    </div>
+
+    <!-- DompetKu -->
+    <a href="https://fajarindrama-lab.github.io/dompetku/"
+       target="_blank"
+       rel="noopener noreferrer"
+       class="project-feature">
+
+      <div class="project-icon">
+    <img
+        src="dompetku-logo.png"
+        alt="Logo DompetKu"
+        class="dompetku-logo"
+    >
+</div>
+
+      <div class="project-info">
+        <span class="tag mono" data-i18n="proj1_tag">Flutter · Aplikasi Mobile</span>
+        <h3 data-i18n="proj1_title">DompetKu</h3>
+        <p data-i18n="proj1_desc">
+          Aplikasi mobile untuk mencatat pengeluaran keuangan sehari-hari, dibangun dengan Flutter.
+        </p>
+      </div>
+    </a>
+
+    <!-- WordPress -->
+    <a href="https://wp-dev2.prjyusufsarif.my.id/"
+       target="_blank"
+       rel="noopener noreferrer"
+       class="project-feature"
+       style="margin-top: 24px;">
+
+      <div class="project-icon">
+  <img
+    src="wordpress-logo.webp"
+    alt="Logo WordPress"
+    class="wordpress-logo"
+  >
+</div>
+
+      
+<div class="project-info">
+    <span class="tag mono">WordPress · Website Artikel</span>
+
+    <h3>WordPress</h3>
+
+    <p>
+        Website berisi artikel seputar wisata dan sains fisik,
+        dibuat dan dikelola menggunakan WordPress.
+    </p>
+</div>
+
+        
+    </a>
+  </div>
+</section>
+
+
+<section id="contact">
+  <div class="wrap">
+    <div class="contact-box">
+      <h2 data-i18n="contact_title">
+        Yuk, ngobrol soal proyek berikutnya.
+      </h2>
+
+      <p data-i18n="contact_desc">
+        Baik untuk kolaborasi, freelance, atau sekadar bertukar ide,
+        kotak masuk saya selalu terbuka.
+      </p>
+
+      <div class="contact-links">
+        <span>Informasi kontak akan ditambahkan.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<footer>
+  <span data-i18n="footer_text">Dibuat dengan rasa penasaran dan secangkir kopi.</span>
+</footer>
+
+<script src="js/translations.js"></script>
+<script src="js/language-switcher.js"></script>
+<script src="js/theme-toggle.js"></script>
+<script src="js/typewriter.js"></script>
+<script src="js/mobile-menu.js"></script>
+<script src="js/app.js"></script>
+
+</body>
+</html>

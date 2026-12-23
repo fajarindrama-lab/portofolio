@@ -1,0 +1,56 @@
+/* Bagian pembuka / hero */
+.hero{
+  padding:90px 0 70px;
+  position:relative;
+}
+.blob{
+  position:absolute;
+  width:420px;
+  height:420px;
+  border-radius:50%;
+  background:radial-gradient(circle at 35% 35%, rgba(185,154,97,.24), rgba(100,98,92,.08) 68%, transparent 72%);
+  opacity:.55;
+  filter:blur(22px);
+  top:-140px;
+  right:-140px;
+  z-index:-1;
+  animation:floatBlob 9s ease-in-out infinite;
+}
+@keyframes floatBlob{
+  0%,100%{ transform:translate(0,0) scale(1); }
+  50%{ transform:translate(-20px,30px) scale(1.06); }
+}
+.eyebrow-row{ display:flex; align-items:center; gap:10px; margin-bottom:18px; }
+.status-dot{
+  width:9px;
+  height:9px;
+  border-radius:50%;
+  background:#9caa9f;
+  box-shadow:0 0 0 4px rgba(156,170,159,.13);
+}
+.status-text{ font-family:var(--font-mono); font-size:.82rem; color:var(--ink-soft); }
+.hero h1{
+  font-size:clamp(2.4rem,6vw,4rem);
+  font-weight:800;
+  max-width:780px;
+  color:var(--ink);
+}
+.hero h1 .highlight{ color:#c2a36b; }
+.role-line{
+  margin-top:18px;
+  font-size:clamp(1.1rem,2.4vw,1.5rem);
+  font-weight:600;
+  color:var(--ink-soft);
+  display:flex;
+  gap:8px;
+  min-height:2em;
+}
+.role-text{ color:#b99a61; }
+.cursor{ display:inline-block; width:3px; background:#b99a61; animation:blink 1s step-start infinite; }
+@keyframes blink{ 50%{ opacity:0; } }
+.hero p.desc{
+  margin-top:22px;
+  max-width:560px;
+  color:var(--ink-soft);
+  font-size:1.02rem;
+}
